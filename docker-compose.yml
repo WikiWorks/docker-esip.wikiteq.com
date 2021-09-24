@@ -1,0 +1,82 @@
+version: '3.1'
+services:
+  db:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password --expire_logs_days=3 --secure-file-priv=""
+    cap_add:
+      - SYS_NICE  # CAP_SYS_NICE, fix error mbind: Operation not permitted
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_HOST=%
+      - MYSQL_ROOT_PASSWORD=${MYSQL_PASSWORD:-mediawiki}
+      - MYSQL_DATABASE=mediawiki
+    volumes:
+      - ./_initdb:/docker-entrypoint-initdb.d
+      - mysql-data-volume:/var/lib/mysql
+
+  web:
+    image: ghcr.io/wikiworks/canasta:latest
+    restart: unless-stopped
+    depends_on:
+      - db
+      - elasticsearch
+      - redis
+    links:
+      - db
+      - redis
+      - elasticsearch
+    environment:
+      # Sourced from .env
+      - MW_SITE_SERVER=${MW_SITE_SERVER:-http://localhost}
+      - PHP_UPLOAD_MAX_FILESIZE=${PHP_UPLOAD_MAX_FILESIZE:-10M}
+      - PHP_POST_MAX_SIZE=${PHP_UPLOAD_MAX_FILESIZE:-10M}
+    volumes:
+      - ./extensions:/var/www/mediawiki/w/extensions
+      - ./skins:/var/www/mediawiki/w/skins
+      - ./config:/mediawiki/config
+      - ./images:/mediawiki/images
+      - ./_resources/favicon.ico:/var/www/mediawiki/favicon.ico
+      - ./_resources/robots.txt:/var/www/mediawiki/robots.txt
+      - ./_resources/googlef2273af339547660.html:/var/www/mediawiki/googlef2273af339547660.html
+      - ./_resources/ESIP-logo-new-small.png:/var/www/mediawiki/w/ESIP-logo-new-small.png
+      - ./_resources/.htaccess:/var/www/mediawiki/.htaccess
+      - sitemap:/mediawiki/sitemap
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:6.8.13
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Xms256m -Xmx512m"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - elasticsearch:/usr/share/elasticsearch/data
+
+  varnish:
+    image: varnish:stable
+    ports:
+      - "${PORT:-8081}:80"
+    links:
+      - web
+    tmpfs:
+      - /var/lib/varnish:exec
+    environment:
+      - VARNISH_SIZE=${VARNISH_SIZE:-2G}
+    volumes:
+      - ./_resources/varnish.vcl:/etc/varnish/default.vcl
+
+  redis:
+    image: "redis:alpine"
+    restart: unless-stopped
+    volumes:
+      - redis:/data
+
+volumes:
+  mysql-data-volume:
+  elasticsearch:
+  sitemap:
+  redis:
