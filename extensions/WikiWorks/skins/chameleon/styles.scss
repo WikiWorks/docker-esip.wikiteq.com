@@ -1,0 +1,82 @@
+/* PORTALS */
+
+.subpages {
+	@extend .d-inline-block;
+	@extend .mb-3;	
+}
+
+.hw32px {
+	height: 32px !important;
+	width: 32px !important;
+}
+
+#events-front {
+	.dataTables_filter, .smw-datatable-toolbar, .dataTables_length, .dataTables_info {
+		@extend .d-none;
+	}
+	.smw-datatable table.dataTable thead th {
+		@extend  .border-top-0;
+	}
+	.dataTables_wrapper, .smw-datatable {
+		@extend .mt-0;
+	}
+	.card-body {
+		@extend .pt-0;
+	}
+	.datatable {
+		@extend .border-bottom-0;
+	}
+	tr > td:last-of-type {
+		@extend .text-right;
+	}
+	tr, td {
+		@extend .bg-transparent;
+		@extend .border-0;
+		font-size: 1rem !important;
+	}
+	th {
+                background-color: #f7f7f7;
+                @extend .border-0;
+		border-radius: 4px;
+                font-size: .9rem !important;
+	}
+}
+
+/* NEWS */
+
+.page-Special_RunQuery_News_filter { 
+	.pf-runquery-formcontent {
+		@extend .d-none;
+	}
+}
+
+.news-item-header {
+	@extend .py-2;
+	@extend .px-3;
+	@extend .mt-0;
+	@extend .mb-2;
+	@extend .mx-n3;
+
+	background: #ebebe3;
+	border-left: 6px solid;
+}
+
+/* JSBC */
+.jsbc-breadcrumbs {
+        @extend .d-flex;
+        flex-wrap: wrap;
+        padding: 0.75rem 0 !important;
+        @extend .mb-0;
+	list-style: none;
+        background-color: #fff !important;
+        border-radius: 0.25rem !important;
+        @extend .border-0;
+        font-size: .87rem !important;
+}
+#mwext-bc a {
+        padding: 0 .5rem;
+	color: #338597 !important;
+}
+#firstHeading {
+	border-bottom: 0 !important;
+}

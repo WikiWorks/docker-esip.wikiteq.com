@@ -1,0 +1,26 @@
+{
+	"name": "GoogleDocTag",
+	"version": "0.6",
+	"author": [
+		"Reddo",
+		"[https://www.mediawiki.org/wiki/User:Sophivorus Felipe Schenone]"
+	],
+	"url": "https://www.mediawiki.org/wiki/Extension:GoogleDocTag",
+	"descriptionmsg": "googledoctag-desc",
+	"type": "parserhook",
+	"requires": {
+		"MediaWiki": ">= 1.29.0"
+	},
+	"MessagesDirs": {
+		"GoogleDocTag": [
+			"i18n"
+		]
+	},
+	"AutoloadClasses": {
+		"GoogleDocTag": "GoogleDocTag.php"
+	},
+	"Hooks": {
+		"ParserFirstCallInit": "GoogleDocTag::setParserHook"
+	},
+	"manifest_version": 2
+}
