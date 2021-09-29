@@ -2,7 +2,7 @@
 
 .subpages {
 	@extend .d-inline-block;
-	@extend .mb-3;	
+	@extend .mb-3;
 }
 
 .hw32px {
@@ -44,7 +44,7 @@
 
 /* NEWS */
 
-.page-Special_RunQuery_News_filter { 
+.page-Special_RunQuery_News_filter {
 	.pf-runquery-formcontent {
 		@extend .d-none;
 	}
@@ -79,4 +79,8 @@
 }
 #firstHeading {
 	border-bottom: 0 !important;
+}
+
+#content ol, #content ul, #content dl {
+	margin-bottom: 1rem !important;
 }
