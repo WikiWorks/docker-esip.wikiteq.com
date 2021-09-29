@@ -403,3 +403,5 @@ cfLoadExtension( 'TextExtracts' );
 $wgWikiSeoEnableAutoDescription = true;
 $wgWikiSeoTryCleanAutoDescription = true;
 #$wgPluggableAuth_EnableLocalLogin = true;
+
+cfLoadExtension( 'ExternalData' );
