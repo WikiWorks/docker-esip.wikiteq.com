@@ -405,3 +405,4 @@ $wgWikiSeoTryCleanAutoDescription = true;
 #$wgPluggableAuth_EnableLocalLogin = true;
 
 cfLoadExtension( 'ExternalData' );
+$edgAllowExternalDataFrom = [ 'https://www.semantic-mediawiki.org' ];
