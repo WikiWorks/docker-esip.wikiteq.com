@@ -406,3 +406,6 @@ $wgWikiSeoTryCleanAutoDescription = true;
 
 cfLoadExtension( 'ExternalData' );
 $edgAllowExternalDataFrom = [ 'https://www.semantic-mediawiki.org' ];
+
+wfLoadExtension( 'ReplaceText' );
+
