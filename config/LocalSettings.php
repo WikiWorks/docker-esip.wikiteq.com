@@ -282,25 +282,25 @@ wfLoadExtension( 'OpenIDConnect' );
 $wgPluggableAuth_ButtonLabel = "Log in with ORCID";
 
 # ORCID config
-//$wgOpenIDConnect_Config['https://orcid.org'] = [
-//	'clientID' => 'APP-TIJ33AXKCFYIAKTO',
-//	'clientsecret' => 'd9620323-f7dd-4ce4-8208-2d8423c85ac4',
-//	'verifyPeer' => false,
-//	'verifyHost' => false,
-//	'preferred_username' => 'name',
-//	'providerConfig' => [ 'token_endpoint_auth_methods_supported' => ['client_secret_post'] ]
-//];
-$wgOpenIDConnect_UseRealNameAsUserName = true;
-
-# @TODO: comment out for production
-$wgOpenIDConnect_Config['https://sandbox.orcid.org'] = [
-	'clientID' => 'APP-5N9Z0IRX5PQOE8V6', #'APP-FUGBM7NZIFXI5XT8',
-	'clientsecret' => '670b7f61-be0f-479a-805f-70513c153515', #'624887e0-f2cb-487d-a3a3-d8a4a0605d11',
+$wgOpenIDConnect_Config['https://orcid.org'] = [
+	'clientID' => 'APP-TIJ33AXKCFYIAKTO',
+	'clientsecret' => 'd9620323-f7dd-4ce4-8208-2d8423c85ac4',
 	'verifyPeer' => false,
 	'verifyHost' => false,
 	'preferred_username' => 'name',
 	'providerConfig' => [ 'token_endpoint_auth_methods_supported' => ['client_secret_post'] ]
 ];
+$wgOpenIDConnect_UseRealNameAsUserName = true;
+
+# @TODO: comment out for production
+#$wgOpenIDConnect_Config['https://sandbox.orcid.org'] = [
+#	'clientID' => 'APP-5N9Z0IRX5PQOE8V6', #'APP-FUGBM7NZIFXI5XT8',
+#	'clientsecret' => '670b7f61-be0f-479a-805f-70513c153515', #'624887e0-f2cb-487d-a3a3-d8a4a0605d11',
+#	'verifyPeer' => false,
+#	'verifyHost' => false,
+#	'preferred_username' => 'name',
+#	'providerConfig' => [ 'token_endpoint_auth_methods_supported' => ['client_secret_post'] ]
+#];
 
 /* Displays ORCID icon and ORCID ID on user page */
 $wgHooks['ArticleViewHeader'][] = function( Article &$article, &$outputDone, &$pcache ) {
@@ -408,4 +408,4 @@ cfLoadExtension( 'ExternalData' );
 $edgAllowExternalDataFrom = [ 'https://www.semantic-mediawiki.org' ];
 
 cfLoadExtension( 'ReplaceText' );
-
+## $wgGroupPermissions['user']['replacetext'] = true;
