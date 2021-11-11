@@ -140,7 +140,7 @@ $wgSpamRegex = "/s-e-x|zoofilia|sexyongpin|grusskarte|geburtstagskarten|animalse
 
 ########## SKINS ##########
 # chameleon
-wfLoadExtension( 'Bootstrap' );
+cfLoadExtension( 'Bootstrap' );
 cfLoadSkin( 'chameleon' );
 $wgDefaultSkin = 'chameleon';
 $egChameleonLayoutFile = $IP . '/extensions/WikiWorks/skins/chameleon/layouts/layout.xml';
