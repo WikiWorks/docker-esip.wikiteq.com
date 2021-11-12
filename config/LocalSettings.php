@@ -172,17 +172,17 @@ enableSemantics( 'wiki.esipfed.org' );
 ## Semantic Forms 7-12-07 Matt
 cfLoadExtension('PageForms');
 
-## Semantic Drilldown - Installed March 09, 2013 by PCW
+## Semantic Drilldown
 include_once("$IP/canasta-extensions/SemanticDrilldown/SemanticDrilldown.php");
 
 ## Semantic Internal Objects - Installed March 09, 2013 by PCW
 include_once("$IP/extensions/SemanticInternalObjects/SemanticInternalObjects.php");
 
-## Data Transfer - Installed March 09, 2013 by PCW
+## Data Transfer
 cfLoadExtension('DataTransfer');
 $wgGroupPermissions['user']['datatransferimport'] = true;
 
-## Semantic Result Formats - Installed March 09, 2013 by PCW
+## Semantic Result Formats
 cfLoadExtension( 'SemanticResultFormats' );
 
 ## Parser Functions
