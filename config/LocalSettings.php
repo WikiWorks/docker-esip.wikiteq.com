@@ -409,3 +409,9 @@ $edgAllowExternalDataFrom = [ 'https://www.semantic-mediawiki.org' ];
 
 cfLoadExtension( 'ReplaceText' );
 ## $wgGroupPermissions['user']['replacetext'] = true;
+
+# Fixes multiple CVEs https://www.mediawiki.org/wiki/2021-12_security_release/FAQ
+$wgActions['mcrundo'] = false;
+$wgActions['mcrrestore'] = false;
+$wgWhitelistRead = [];
+$wgWhitelistReadRegexp = [];
