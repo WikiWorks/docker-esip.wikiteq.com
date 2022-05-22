@@ -11,12 +11,9 @@ if ( $wgCommandLineMode ) {
 	}
 }
 
-# Canasta utils
-require_once "CanastaUtils.php";
-
 $wgNoFollowLinks = false;
 
-$wgSitename = "Federation of Earth Science Information Partners";
+$wgSitename = "Earth Science Information Partners (ESIP)";
 $wgServer = getenv( 'MW_SITE_SERVER' );
 $wgScriptPath = "/w";
 $wgScriptExtension = ".php";
@@ -140,15 +137,15 @@ $wgSpamRegex = "/s-e-x|zoofilia|sexyongpin|grusskarte|geburtstagskarten|animalse
 
 ########## SKINS ##########
 # chameleon
-cfLoadExtension( 'Bootstrap' );
-cfLoadSkin( 'chameleon' );
+wfLoadExtension( 'Bootstrap' );
+wfLoadSkin( 'chameleon' );
 $wgDefaultSkin = 'chameleon';
 $egChameleonLayoutFile = $IP . '/extensions/WikiWorks/skins/chameleon/layouts/layout.xml';
 $egChameleonExternalStyleModules = [
 	$IP . '/extensions/WikiWorks/skins/chameleon/styles.scss' => 'afterMain'
 ];
 
-cfLoadSkin('Vector');
+wfLoadSkin('Vector');
 
 ########## EXTENSIONS ##########
 ## Google Analytics
@@ -158,11 +155,11 @@ $wgGroupPermissions['noanalytics']['sysop'] = true;
 $wgGroupPermissions['noanalytics']['bot'] = true;
 
 ## InputBox
-cfLoadExtension('InputBox');
+wfLoadExtension('InputBox');
 
 ## Nuke
 ## Mass delete pages by admins for spam removal
-cfLoadExtension('Nuke');
+wfLoadExtension('Nuke');
 ## Hold recent changes for 180 days so spam backlog can be removed via Nuke
 $wgRCMaxAge = '15552000';
 
@@ -170,31 +167,31 @@ $wgRCMaxAge = '15552000';
 enableSemantics( 'wiki.esipfed.org' );
 
 ## Semantic Forms 7-12-07 Matt
-cfLoadExtension('PageForms');
+wfLoadExtension('PageForms');
 
 ## Semantic Drilldown
-include_once("$IP/canasta-extensions/SemanticDrilldown/SemanticDrilldown.php");
+include_once("$IP/extensions/SemanticDrilldown/SemanticDrilldown.php");
 
 ## Semantic Internal Objects - Installed March 09, 2013 by PCW
 include_once("$IP/extensions/SemanticInternalObjects/SemanticInternalObjects.php");
 
 ## Data Transfer
-cfLoadExtension('DataTransfer');
+wfLoadExtension('DataTransfer');
 $wgGroupPermissions['user']['datatransferimport'] = true;
 
 ## Semantic Result Formats
-cfLoadExtension( 'SemanticResultFormats' );
+wfLoadExtension( 'SemanticResultFormats' );
 
 ## Parser Functions
-cfLoadExtension('ParserFunctions');
+wfLoadExtension('ParserFunctions');
 $wgPFEnableStringFunctions = true;
 $wgAmericanDates = true;
 
 ## UrlGetParameters
-require_once "$IP/canasta-extensions/UrlGetParameters/UrlGetParameters.php";
+require_once "$IP/extensions/UrlGetParameters/UrlGetParameters.php";
 
 ## Variables
-cfLoadExtension('Variables');
+wfLoadExtension('Variables');
 
 ## GoogleDocTag
 wfLoadExtension('GoogleDocTag');
@@ -209,13 +206,13 @@ wfLoadExtension('PageSchemas');
 wfLoadExtension('DiscussionThreading');
 
 ## Google Maps 9-6-07 Matt
-cfLoadExtension( 'Maps' );
+wfLoadExtension( 'Maps' );
 
 ## Access List
 $wgGroupPermissions['user']['protected'] = false;  /* <-- prevents logged in users from seeing the pages */
 
 ## RenameUser
-cfLoadExtension('Renameuser');
+wfLoadExtension('Renameuser');
 
 ## Enabling subpages for a namespace
 # March 09, 2013 - PCW
@@ -236,7 +233,7 @@ $wgRSSUrlWhitelist = ['*'];
 
 ## WikiEditor
 # May 13, 2013 - PCW
-cfLoadExtension('WikiEditor');
+wfLoadExtension('WikiEditor');
 # Enables use of WikiEditor by default but still allow users to disable
 # it in preferences
 $wgDefaultUserOptions['usebetatoolbar'] = 1;
@@ -252,8 +249,8 @@ $wgDefaultUserOptions['wikieditor-publish'] = 1;
 #$wgReadOnly = 'The wiki is currently undergoing maintenance and is expected to reopen for editing at 2100 PT or thereabouts.';
 
 # Elastic Search
-cfLoadExtension( 'Elastica' );
-cfLoadExtension( 'CirrusSearch' );
+wfLoadExtension( 'Elastica' );
+wfLoadExtension( 'CirrusSearch' );
 $wgSearchType = 'CirrusSearch';
 #$wgCirrusSearchClusters = [
 #        'default' => [ 'elasticsearch' ],
@@ -261,7 +258,7 @@ $wgSearchType = 'CirrusSearch';
 $wgCirrusSearchServers = [ 'elasticsearch' ];
 
 # VisualEditor
-cfLoadExtension( 'VisualEditor' );
+wfLoadExtension( 'VisualEditor' );
 // Enable by default for everybody
 $wgDefaultUserOptions['visualeditor-enable'] = 1;
 
@@ -269,10 +266,10 @@ $wgDefaultUserOptions['visualeditor-enable'] = 1;
 $wgHiddenPrefs[] = 'visualeditor-enable';
 
 # VEForAll
-cfLoadExtension( 'VEForAll' );
+wfLoadExtension( 'VEForAll' );
 
 # ORCID auth
-cfLoadExtension( 'PluggableAuth' );
+wfLoadExtension( 'PluggableAuth' );
 $wgGroupPermissions['*']['autocreateaccount'] = true;
 $wgGroupPermissions['sysop']['editinterface'] = true;
 $wgGroupPermissions['sysop']['editsitejs'] = true;
@@ -399,15 +396,15 @@ $wgHooks['BeforePageDisplay'][] = function ( $out, $skin ) {
 
 };
 
-cfLoadExtension( 'TextExtracts' );
+wfLoadExtension( 'TextExtracts' );
 $wgWikiSeoEnableAutoDescription = true;
 $wgWikiSeoTryCleanAutoDescription = true;
 #$wgPluggableAuth_EnableLocalLogin = true;
 
-cfLoadExtension( 'ExternalData' );
+wfLoadExtension( 'ExternalData' );
 $edgAllowExternalDataFrom = [ 'https://www.semantic-mediawiki.org' ];
 
-cfLoadExtension( 'ReplaceText' );
+wfLoadExtension( 'ReplaceText' );
 ## $wgGroupPermissions['user']['replacetext'] = true;
 
 # Fixes multiple CVEs https://www.mediawiki.org/wiki/2021-12_security_release/FAQ
@@ -415,3 +412,21 @@ $wgActions['mcrundo'] = false;
 $wgActions['mcrrestore'] = false;
 $wgWhitelistRead = [];
 $wgWhitelistReadRegexp = [];
+
+// Load resources
+$wgFavicon = '/favicon/favicon.ico';
+$wgAppleTouchIcon = '/favicon/apple-touch-icon.png';
+$wgHooks['BeforePageDisplay'][] = function( $out, $skin ) {
+	$code = <<<'START_END_MARKER'
+<!-- Favicon -->
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+<link rel="manifest" href="/favicon/site.webmanifest">
+<link rel="mask-icon" href="/favicon/safari-pinned-tab.svg" color="#00aba9">
+<meta name="msapplication-TileColor" content="#00aba9">
+<meta name="theme-color" content="#ffffff">
+START_END_MARKER;
+	$out->addHeadItem( 'head-tags-load', $code );
+};
+

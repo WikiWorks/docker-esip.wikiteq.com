@@ -15,7 +15,7 @@ services:
       - mysql-data-volume:/var/lib/mysql
 
   web:
-    image: ghcr.io/wikiworks/canasta:1.35.5-20211216-d48b9c6
+    image: ghcr.io/wikiteq/wikiteq-canasta:1.35.6-20220416-8
     restart: unless-stopped
     depends_on:
       - db
@@ -30,15 +30,26 @@ services:
       - MW_SITE_SERVER=${MW_SITE_SERVER:-http://localhost}
       - PHP_UPLOAD_MAX_FILESIZE=${PHP_UPLOAD_MAX_FILESIZE:-10M}
       - PHP_POST_MAX_SIZE=${PHP_UPLOAD_MAX_FILESIZE:-10M}
+      - MW_SENTRY_DSN
     volumes:
-      - ./extensions:/var/www/mediawiki/w/extensions
-      - ./skins:/var/www/mediawiki/w/skins
-      - ./config:/mediawiki/config
-      - ./images:/mediawiki/images
-      - ./_resources/favicon.ico:/var/www/mediawiki/favicon.ico
+      - ./_data/mediawiki:/mediawiki
+      # Extensions
+      - ./extensions/DiscussionThreading:/var/www/mediawiki/w/extensions/DiscussionThreading
+      - ./extensions/googleAnalytics:/var/www/mediawiki/w/extensions/googleAnalytics
+      - ./extensions/GoogleDocTag:/var/www/mediawiki/w/extensions/GoogleDocTag
+      - ./extensions/OpenIDConnect:/var/www/mediawiki/w/extensions/OpenIDConnect
+      - ./extensions/PageSchemas:/var/www/mediawiki/w/extensions/PageSchemas
+      - ./extensions/Renameuser:/var/www/mediawiki/w/extensions/Renameuser
+      - ./extensions/RSS:/var/www/mediawiki/w/extensions/RSS
+      - ./extensions/SemanticInternalObjects:/var/www/mediawiki/w/extensions/SemanticInternalObjects
+      - ./extensions/WikiSEO:/var/www/mediawiki/w/extensions/WikiSEO
+      - ./extensions/WikiWorks:/var/www/mediawiki/w/extensions/WikiWorks
+      # Settings
+      - ./config:/var/www/mediawiki/w/_settings
+      - ./_resources/favicon:/var/www/mediawiki/favicon
       - ./_resources/robots.txt:/var/www/mediawiki/robots.txt
       - ./_resources/googlef2273af339547660.html:/var/www/mediawiki/googlef2273af339547660.html
-      - ./_resources/ESIP-logo-new-small.png:/var/www/mediawiki/w/ESIP-logo-new-small.png
+      - ./_resources/ESIP-logo-new.png:/var/www/mediawiki/w/ESIP-logo-new-small.png
       - ./_resources/.htaccess:/var/www/mediawiki/.htaccess
       - sitemap:/mediawiki/sitemap
 
