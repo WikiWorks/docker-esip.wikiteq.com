@@ -21,7 +21,22 @@ $wgArticlePath = "/$1";
 $wgUsePathInfo = true;
 $wgScript = "$wgScriptPath/index.php";
 
-$wgShowExceptionDetails = true;
+if ( getenv( 'ESIP_TEST_WIKI' ) === 'true' ) {
+	// Test wiki
+	$wgScriptPath = '/test/w';
+	$wgArticlePath = '/test/$1';
+	$wgScript = "$wgScriptPath/index.php";
+	$wgResourceBasePath = $wgScriptPath;
+	$wgSiteNotice = '<div style="background: red; padding: 1em;">You are on the TEST wiki!</div>';
+	$wgPluggableAuth_EnableLocalLogin = true;
+} else {
+	wfLoadExtension( 'PluggableAuth' );
+	wfLoadExtension( 'OpenIDConnect' );
+	$wgGroupPermissions['*']['autocreateaccount'] = true;
+	$wgPluggableAuth_EnableLocalLogin = false;
+}
+
+# $wgShowExceptionDetails = true;
 
 $wgStylePath = "$wgScriptPath/skins";
 $wgStyleDirectory = "$IP/skins";
@@ -269,13 +284,10 @@ $wgHiddenPrefs[] = 'visualeditor-enable';
 wfLoadExtension( 'VEForAll' );
 
 # ORCID auth
-wfLoadExtension( 'PluggableAuth' );
-$wgGroupPermissions['*']['autocreateaccount'] = true;
 $wgGroupPermissions['sysop']['editinterface'] = true;
 $wgGroupPermissions['sysop']['editsitejs'] = true;
 $wgGroupPermissions['sysop']['editsitecss'] = true;
-$wgPluggableAuth_EnableLocalLogin = false;
-wfLoadExtension( 'OpenIDConnect' );
+
 $wgPluggableAuth_ButtonLabel = "Log in with ORCID";
 
 # ORCID config
@@ -430,3 +442,7 @@ START_END_MARKER;
 	$out->addHeadItem( 'head-tags-load', $code );
 };
 
+wfLoadExtension( 'Widgets' );
+wfLoadExtension( 'PageExchange' );
+$wgGroupPermissions['sysop']['pageexchange'] = true;
+$wgPageExchangePackageFiles[] = 'https://raw.githubusercontent.com/WikiTeq/mediawiki-pages-BootstrapTest/master/page-exchange.json';

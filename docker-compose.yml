@@ -15,7 +15,7 @@ services:
       - mysql-data-volume:/var/lib/mysql
 
   web:
-    image: ghcr.io/wikiteq/wikiteq-canasta:1.35.6-20220526-7848725
+    image: ghcr.io/wikiteq/wikiteq-canasta:1.35.7-20220720-14
     restart: unless-stopped
     depends_on:
       - db
@@ -32,6 +32,7 @@ services:
       - PHP_POST_MAX_SIZE=${PHP_UPLOAD_MAX_FILESIZE:-10M}
       - MW_SENTRY_DSN
       - MW_ENABLE_SITEMAP_GENERATOR=true
+      - ESIP_TEST_WIKI
     volumes:
       - ./_data/mediawiki:/mediawiki
       # Extensions
@@ -52,6 +53,7 @@ services:
       - ./_resources/googlef2273af339547660.html:/var/www/mediawiki/googlef2273af339547660.html
       - ./_resources/ESIP-logo-new.png:/var/www/mediawiki/w/ESIP-logo-new-small.png
       - ./_resources/.htaccess:/var/www/mediawiki/.htaccess
+      - ./_resources/symlink:/var/www/mediawiki/test # for test wiki
       - sitemap:/mediawiki/sitemap
 
   elasticsearch:
