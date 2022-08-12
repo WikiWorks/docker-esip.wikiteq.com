@@ -15,7 +15,7 @@ services:
       - mysql-data-volume:/var/lib/mysql
 
   web:
-    image: ghcr.io/wikiteq/wikiteq-canasta:1.35.7-20220720-14
+    image: ghcr.io/wikiteq/wikiteq-canasta:1.35.7-20220807-a7455d3
     restart: unless-stopped
     depends_on:
       - db
