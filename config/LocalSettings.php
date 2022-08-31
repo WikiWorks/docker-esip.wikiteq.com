@@ -159,6 +159,13 @@ $egChameleonLayoutFile = $IP . '/extensions/WikiWorks/skins/chameleon/layouts/la
 $egChameleonExternalStyleModules = [
 	$IP . '/extensions/WikiWorks/skins/chameleon/styles.scss' => 'afterMain'
 ];
+$egChameleonExternalStyleVariables = [
+	'font-family-base' => 'Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
+	'headings-font-family' => 'Lato, sans-serif',
+	'h1-font-size' => '2.5rem',
+	'theme-colors' => '("primary": #0f2943, "success": #7b9301, "info": #3ba1b9, "warning": #ffc170, "danger": #8d0147, "secondary": #9accdc )',
+];
+$egScssCacheType = CACHE_NONE;
 
 wfLoadSkin('Vector');
 
@@ -430,6 +437,10 @@ $wgFavicon = '/favicon/favicon.ico';
 $wgAppleTouchIcon = '/favicon/apple-touch-icon.png';
 $wgHooks['BeforePageDisplay'][] = function( $out, $skin ) {
 	$code = <<<'START_END_MARKER'
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital@0;1&family=Open+Sans:wght@300;500&display=swap" rel="stylesheet"> 
 <!-- Favicon -->
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
