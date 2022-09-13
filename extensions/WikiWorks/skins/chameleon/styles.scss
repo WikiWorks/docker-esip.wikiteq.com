@@ -202,7 +202,7 @@ body {
 	padding: 0.5rem 1rem;
 	background: rgba(153, 153, 153, 0.25);
 	align-items: center;
-	border-left: 6px solid #40a0b8;
+	border-left: 6px solid var(--info);
 }
 .dropdown-toggle {
 	&:after {
