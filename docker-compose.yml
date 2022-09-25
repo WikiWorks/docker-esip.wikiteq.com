@@ -15,7 +15,7 @@ services:
       - mysql-data-volume:/var/lib/mysql
 
   web:
-    image: ghcr.io/wikiteq/wikiteq-canasta:1.35.7-20220807-a7455d3
+    image: ghcr.io/wikiteq/wikiteq-canasta:1.35.7-20220903-8f43c02
     extra_hosts:
       - "gateway.docker.internal:host-gateway"
     restart: unless-stopped
