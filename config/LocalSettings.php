@@ -170,11 +170,11 @@ $egScssCacheType = CACHE_NONE;
 wfLoadSkin('Vector');
 
 ########## EXTENSIONS ##########
-## Google Analytics
-require_once( "$IP/extensions/googleAnalytics/googleAnalytics.php" );
-$wgGoogleAnalyticsAccount = "UA-20123872-3";
-$wgGroupPermissions['noanalytics']['sysop'] = true;
-$wgGroupPermissions['noanalytics']['bot'] = true;
+## GTag
+wfLoadExtension('GTag');
+$wgGTagAnalyticsId = "UA-20123872-3";
+$wgGroupPermissions['sysop']['gtag-exempt'] = true;
+$wgGroupPermissions['bot']['gtag-exempt'] = true;
 
 ## InputBox
 wfLoadExtension('InputBox');
