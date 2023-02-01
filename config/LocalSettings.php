@@ -1,14 +1,8 @@
 <?php
 
-if ( $wgCommandLineMode ) {
-	if ( isset( $_SERVER ) && array_key_exists( 'REQUEST_METHOD', $_SERVER ) ) {
-		die( "This script must be run from the command line\n" );
-	}
-} else if ( empty( $wgNoOutputBuffer ) ) {
-	## Compress output if the browser supports it
-	if( !ini_get( 'zlib.output_compression' ) ) {
-		@ob_start('ob_gzhandler');
-	}
+# Protect against web entry
+if ( !defined( 'MEDIAWIKI' ) ) {
+	exit;
 }
 
 $wgNoFollowLinks = false;
@@ -59,7 +53,7 @@ $wgDBserver = "db";
 $wgDBname = "mediawiki";
 $wgDBuser = "root";
 $wgDBprefix = "";
-$wgDBpassword       = "mediawiki";
+$wgDBpassword = "mediawiki";
 
 # If you're on MySQL 3.x, this next line must be FALSE:
 #$wgDBmysql4 = true;
@@ -69,14 +63,14 @@ $wgDBmysql5 = true;
 
 ## Shared memory settings
 $wgMainCacheType = CACHE_NONE;
-$wgMemCachedServers = array();
+$wgMemCachedServers = [];
 
 ## To enable image uploads, make sure the 'images' directory
 ## is writable, then uncomment this:
 $wgEnableUploads		= true;
 $wgUseImageResize		= true;
 $wgFileExtensions =
-	array(
+	[
 		'owl',
 		'xml',
 		'rdf',
@@ -100,8 +94,8 @@ $wgFileExtensions =
 		'svg',
 		'html',
 		'htm',
-		'zip'
-	);
+		'zip',
+	];
 $wgVerifyMimeType = false;
 $wgRawHtml = true;
 $wgAllowExternalImages = true;
@@ -379,28 +373,6 @@ wfLoadExtension( 'WikiSEO' );
 $wgProxyKey = "275d0fc0c93ca85aa1c79310ee2d00aeb5f85095699231038460d675fe5a9ed4";
 
 $wgGoogleMapsKey = $egMapsGMaps3ApiKey = "ABQIAAAAGTT005ZE3_xsr3OgmSN9BhRPdxxZfxHjXs8-220w05c9wPAMgRRlckIewbWZvlvWk_4-lpIrRtKWuw";
-
-$wgUseSquid = true;
-$wgSquidServers = array( 'varnish:8081' );
-$wgUsePrivateIPs = true;
-# CloudFlare
-$wgSquidServersNoPurge = array(
-	'173.245.48.0/20',
-	'103.21.244.0/22',
-	'103.22.200.0/22',
-	'103.31.4.0/22',
-	'141.101.64.0/18',
-	'108.162.192.0/18',
-	'190.93.240.0/20',
-	'188.114.96.0/20',
-	'197.234.240.0/22',
-	'198.41.128.0/17',
-	'162.158.0.0/15',
-	'104.16.0.0/12',
-	'172.64.0.0/13',
-	'131.0.72.0/22'
-);
-$wgUseCdn = true;
 
 ### This is needed for upgrading
 /*if ( PHP_SAPI !== 'cli' ) {

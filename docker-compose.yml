@@ -15,7 +15,7 @@ services:
       - mysql-data-volume:/var/lib/mysql
 
   web:
-    image: ghcr.io/wikiteq/wikiteq-canasta:1.35.8-20230121-27
+    image: ghcr.io/wikiteq/taqasta:1.35.8-20230126-c471226
     extra_hosts:
       - "gateway.docker.internal:host-gateway"
     restart: unless-stopped
@@ -33,8 +33,9 @@ services:
       - PHP_UPLOAD_MAX_FILESIZE=${PHP_UPLOAD_MAX_FILESIZE:-10M}
       - PHP_POST_MAX_SIZE=${PHP_UPLOAD_MAX_FILESIZE:-10M}
       - MW_SENTRY_DSN
-      - MW_ENABLE_SITEMAP_GENERATOR=true
-      - ESIP_TEST_WIKI
+      - MW_ENABLE_SITEMAP_GENERATOR=${MW_ENABLE_SITEMAP_GENERATOR:-true}
+      - ESIP_TEST_WIKI # set 'true' for test wiki
+      - MW_PROXY_SERVERS=varnish:80
     volumes:
       - ./_data/mediawiki:/mediawiki
       # Extensions
@@ -73,18 +74,20 @@ services:
       - elasticsearch:/usr/share/elasticsearch/data
 
   varnish:
-    image: varnish:stable
+    image: pastakhov/varnish:7.0
     restart: unless-stopped
     ports:
-      - "${PORT:-8081}:80"
+      - "${PORT:-127.0.0.1:8081}:80"
     links:
       - web
     tmpfs:
       - /var/lib/varnish:exec
     environment:
-      - VARNISH_SIZE=${VARNISH_SIZE:-1G}
+      - VARNISH_SIZE=${VARNISH_SIZE:-10G}
+      - VARNISH_STORAGE_KIND=file
     volumes:
-      - ./_resources/varnish.vcl:/etc/varnish/default.vcl
+      - ./_resources/varnish:/etc/varnish/
+      - ./_data/varnish:/data
 
   redis:
     image: "redis:alpine"
