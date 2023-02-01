@@ -35,6 +35,9 @@ services:
       - MW_SENTRY_DSN
       - MW_ENABLE_SITEMAP_GENERATOR=${MW_ENABLE_SITEMAP_GENERATOR:-true}
       - ESIP_TEST_WIKI # set 'true' for test wiki
+      - MW_DB_NAME=mediawiki
+      - MW_DB_USER=root
+      - MW_DB_PASS=${MYSQL_PASSWORD:-mediawiki}
       - MW_PROXY_SERVERS=varnish:80
     volumes:
       - ./_data/mediawiki:/mediawiki
