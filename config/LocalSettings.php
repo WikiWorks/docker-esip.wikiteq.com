@@ -429,3 +429,5 @@ wfLoadExtension( 'Widgets' );
 wfLoadExtension( 'PageExchange' );
 $wgGroupPermissions['sysop']['pageexchange'] = true;
 $wgPageExchangePackageFiles[] = 'https://raw.githubusercontent.com/WikiTeq/mediawiki-pages-BootstrapTest/master/page-exchange.json';
+
+wfLoadExtension( 'Realnames' );
