@@ -50,7 +50,6 @@ services:
       - ./extensions/Renameuser:/var/www/mediawiki/w/extensions/Renameuser
       - ./extensions/RSS:/var/www/mediawiki/w/extensions/RSS
       - ./extensions/SemanticInternalObjects:/var/www/mediawiki/w/extensions/SemanticInternalObjects
-      - ./extensions/WikiSEO:/var/www/mediawiki/w/extensions/WikiSEO
       - ./extensions/WikiWorks:/var/www/mediawiki/w/extensions/WikiWorks
       # Settings
       - ./config:/var/www/mediawiki/w/_settings
