@@ -15,7 +15,7 @@ services:
       - mysql-data-volume:/var/lib/mysql
 
   web:
-    image: ghcr.io/wikiteq/wikiteq-canasta:1.35.8-20230407-33
+    image: ghcr.io/wikiteq/taqasta:1.35.8-20230331-51
     extra_hosts:
       - "gateway.docker.internal:host-gateway"
     restart: unless-stopped
@@ -51,6 +51,7 @@ services:
       - ./extensions/RSS:/var/www/mediawiki/w/extensions/RSS
       - ./extensions/SemanticInternalObjects:/var/www/mediawiki/w/extensions/SemanticInternalObjects
       - ./extensions/WikiWorks:/var/www/mediawiki/w/extensions/WikiWorks
+      - ./extensions/Realnames:/var/www/mediawiki/w/extensions/Realnames
       # Settings
       - ./config:/var/www/mediawiki/w/_settings
       - ./_resources/favicon:/var/www/mediawiki/favicon
