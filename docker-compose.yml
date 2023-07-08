@@ -95,6 +95,7 @@ services:
   redis:
     image: "redis:alpine"
     restart: unless-stopped
+    command: "redis-server --maxmemory ${REDIS_MAX_MEMORY:-96mb} --maxmemory-policy allkeys-lru"
     volumes:
       - redis:/data
 
