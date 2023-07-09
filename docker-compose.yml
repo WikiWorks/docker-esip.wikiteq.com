@@ -15,7 +15,7 @@ services:
       - mysql-data-volume:/var/lib/mysql
 
   web:
-    image: ghcr.io/wikiteq/taqasta:1.35.8-20230331-51
+    image: ghcr.io/wikiteq/taqasta:1.35.8-20230518-69
     extra_hosts:
       - "gateway.docker.internal:host-gateway"
     restart: unless-stopped
@@ -41,13 +41,9 @@ services:
       - MW_PROXY_SERVERS=varnish:80
     volumes:
       - ./_data/mediawiki:/mediawiki
-      # Extensions
       - ./extensions/DiscussionThreading:/var/www/mediawiki/w/extensions/DiscussionThreading
-      - ./extensions/googleAnalytics:/var/www/mediawiki/w/extensions/googleAnalytics
       - ./extensions/GoogleDocTag:/var/www/mediawiki/w/extensions/GoogleDocTag
-      - ./extensions/OpenIDConnect:/var/www/mediawiki/w/extensions/OpenIDConnect
       - ./extensions/PageSchemas:/var/www/mediawiki/w/extensions/PageSchemas
-      - ./extensions/Renameuser:/var/www/mediawiki/w/extensions/Renameuser
       - ./extensions/RSS:/var/www/mediawiki/w/extensions/RSS
       - ./extensions/SemanticInternalObjects:/var/www/mediawiki/w/extensions/SemanticInternalObjects
       - ./extensions/WikiWorks:/var/www/mediawiki/w/extensions/WikiWorks
