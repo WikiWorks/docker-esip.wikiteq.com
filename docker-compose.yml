@@ -40,6 +40,7 @@ services:
       - MW_DB_PASS=${MYSQL_PASSWORD:-mediawiki}
       - MW_PROXY_SERVERS=varnish:80
     volumes:
+      - ./_logs/apache2:/var/log/apache2
       - ./_data/mediawiki:/mediawiki
       - ./extensions/DiscussionThreading:/var/www/mediawiki/w/extensions/DiscussionThreading
       - ./extensions/GoogleDocTag:/var/www/mediawiki/w/extensions/GoogleDocTag
