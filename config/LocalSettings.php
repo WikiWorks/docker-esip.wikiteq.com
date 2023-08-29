@@ -177,7 +177,7 @@ wfLoadExtension('InputBox');
 ## Mass delete pages by admins for spam removal
 wfLoadExtension('Nuke');
 ## Hold recent changes for 180 days so spam backlog can be removed via Nuke
-$wgRCMaxAge = '15552000';
+$wgRCMaxAge = 15552000;
 
 ##Semantic MediaWiki Extension
 enableSemantics( 'wiki.esipfed.org' );
