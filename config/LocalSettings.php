@@ -432,4 +432,8 @@ $wgPageExchangePackageFiles[] = 'https://raw.githubusercontent.com/WikiTeq/media
 
 wfLoadExtension( 'Realnames' );
 
+$wgHiddenPrefs[] = 'skin';
+$wgHiddenPrefs[] = 'skin-responsive';
+$wgHiddenPrefs[] = 'skin-prefs';
+
 $wgWikiSeoEnableAutoDescription = true;
