@@ -435,5 +435,6 @@ wfLoadExtension( 'Realnames' );
 $wgHiddenPrefs[] = 'skin';
 $wgHiddenPrefs[] = 'skin-responsive';
 $wgHiddenPrefs[] = 'skin-prefs';
+$wgHiddenPrefs[] = 'VectorSkinVersion'; // Vector 1.35
 
 $wgWikiSeoEnableAutoDescription = true;
