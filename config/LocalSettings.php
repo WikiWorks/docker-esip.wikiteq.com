@@ -398,12 +398,6 @@ $edgAllowExternalDataFrom = [ 'https://www.semantic-mediawiki.org' ];
 wfLoadExtension( 'ReplaceText' );
 ## $wgGroupPermissions['user']['replacetext'] = true;
 
-# Fixes multiple CVEs https://www.mediawiki.org/wiki/2021-12_security_release/FAQ
-$wgActions['mcrundo'] = false;
-$wgActions['mcrrestore'] = false;
-$wgWhitelistRead = [];
-$wgWhitelistReadRegexp = [];
-
 // Load resources
 $wgFavicon = '/favicon/favicon.ico';
 $wgAppleTouchIcon = '/favicon/apple-touch-icon.png';
