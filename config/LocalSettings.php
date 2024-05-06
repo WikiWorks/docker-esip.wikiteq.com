@@ -188,9 +188,6 @@ wfLoadExtension('PageForms');
 ## Semantic Drilldown
 include_once("$IP/extensions/SemanticDrilldown/SemanticDrilldown.php");
 
-## Semantic Internal Objects - Installed March 09, 2013 by PCW
-include_once("$IP/extensions/SemanticInternalObjects/SemanticInternalObjects.php");
-
 ## Data Transfer
 wfLoadExtension('DataTransfer');
 $wgGroupPermissions['user']['datatransferimport'] = true;

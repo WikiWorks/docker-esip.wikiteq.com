@@ -10,9 +10,6 @@
 [submodule "extensions/RSS"]
 	path = extensions/RSS
 	url = https://github.com/wikimedia/mediawiki-extensions-RSS.git
-[submodule "extensions/SemanticInternalObjects"]
-	path = extensions/SemanticInternalObjects
-	url = https://github.com/wikimedia/mediawiki-extensions-SemanticInternalObjects.git
 [submodule "extensions/Realnames"]
 	path = extensions/Realnames
 	url = https://github.com/wikimedia/mediawiki-extensions-Realnames.git
