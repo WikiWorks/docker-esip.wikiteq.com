@@ -1,3 +1,5 @@
+Sitemap: https://wiki.esipfed.org/w/sitemap/sitemap-index-mediawiki.xml
+
 User-agent: *
 # Disallow test wiki
 Disallow: /test
