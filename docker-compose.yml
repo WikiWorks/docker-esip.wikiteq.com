@@ -90,7 +90,7 @@ services:
       - ./_data/varnish:/data
 
   redis:
-    image: "redis:alpine"
+    image: "redis:7.4.0-alpine3.20"
     restart: unless-stopped
     command: "redis-server --maxmemory ${REDIS_MAX_MEMORY:-96mb} --maxmemory-policy allkeys-lru"
     volumes:
