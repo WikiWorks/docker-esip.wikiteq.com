@@ -71,11 +71,6 @@ sub vcl_recv {
             return (pass);
         } /* Not cacheable by default */
 
-        # Pass any requests with the "If-None-Match" header directly.
-        if (req.http.If-None-Match) {
-            return (pass);
-        }
-
         # normalize Accept-Encoding to reduce vary
         if (req.http.Accept-Encoding) {
             unset req.http.Accept-Encoding;
@@ -84,18 +79,6 @@ sub vcl_recv {
         # latency is paramount, the backend always provides an accurate Cache-Control I hope
         set req.hash_ignore_vary = true;
         return (hash);
-}
-
-# Process any "PURGE" requests converting
-# them to GET and restarting for the articles
-sub vcl_purge {
-    if (!req.url ~ "^/w/") {
-        set req.method = "GET";
-        if (req.http.X-Host) {
-            set req.http.host = req.http.X-Host;
-        }
-        return (restart);
-    }
 }
 
 sub vcl_pipe {
