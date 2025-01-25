@@ -11,7 +11,7 @@ services:
       - MYSQL_DATABASE=mediawiki
     volumes:
       - ./_initdb:/docker-entrypoint-initdb.d
-      - mysql-data-volume:/var/lib/mysql
+      - db_data:/var/lib/mysql
 
   web:
     image: ghcr.io/wikiteq/taqasta:1.35.14-20250113-222
@@ -40,7 +40,8 @@ services:
       - MW_PROXY_SERVERS=varnish:80
     volumes:
       - ./_logs/apache2:/var/log/apache2
-      - ./_data/mediawiki:/mediawiki
+      - web_data:/mediawiki
+      - images:/mediawiki/images
       - ./extensions/DiscussionThreading:/var/www/mediawiki/w/extensions/DiscussionThreading
       - ./extensions/GoogleDocTag:/var/www/mediawiki/w/extensions/GoogleDocTag
       - ./extensions/PageSchemas:/var/www/mediawiki/w/extensions/PageSchemas
@@ -56,7 +57,6 @@ services:
       - ./_resources/ESIP-logo-new.png:/var/www/mediawiki/w/ESIP-logo-new-small.png
       - ./_resources/.htaccess:/var/www/mediawiki/.htaccess
       - ./_resources/symlink:/var/www/mediawiki/test # for test wiki
-      - sitemap:/mediawiki/sitemap
 
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:6.8.22
@@ -70,7 +70,7 @@ services:
         soft: -1
         hard: -1
     volumes:
-      - elasticsearch:/usr/share/elasticsearch/data
+      - elasticsearch_data:/usr/share/elasticsearch/data
 
   varnish:
     image: pastakhov/varnish:7.0
@@ -86,14 +86,14 @@ services:
       - VARNISH_STORAGE_KIND=file
     volumes:
       - ./_resources/varnish:/etc/varnish/
-      - ./_data/varnish:/data
+      - varnish_data:/data
 
   redis:
     image: "redis:7.4.0-alpine3.20"
     restart: unless-stopped
     command: "redis-server --maxmemory ${REDIS_MAX_MEMORY:-96mb} --maxmemory-policy allkeys-lru"
     volumes:
-      - redis:/data
+      - redis_data:/data
 
   restic:
     image: ghcr.io/wikiteq/restic-backup-docker:stream
@@ -124,14 +124,16 @@ services:
       - RESTIC_STREAM_FILENAME=full.images.database.tar
     volumes:
       # read-only mount of mediawiki data directory for images access
-      - ./_data/mediawiki:/data_mediawiki:ro
+      - images:/mediawiki/images:ro
       # restic repository mount
-      - ./_data/restic:/mnt/restic
+      - restic_data:/mnt/restic
       # logs
       - ./_logs/restic:/var/log
 
 volumes:
-  mysql-data-volume:
-  elasticsearch:
-  sitemap:
-  redis:
+  db_data:
+  elasticsearch_data:
+  varnish_data:
+  redis_data:
+  web_data:
+  images:
