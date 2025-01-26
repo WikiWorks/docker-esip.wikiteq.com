@@ -137,3 +137,4 @@ volumes:
   redis_data:
   web_data:
   images:
+  restic_data:
