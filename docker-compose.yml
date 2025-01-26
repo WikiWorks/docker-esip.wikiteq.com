@@ -22,10 +22,6 @@ services:
       - db
       - elasticsearch
       - redis
-    links:
-      - db
-      - redis
-      - elasticsearch
     environment:
       # Sourced from .env
       - MW_SITE_SERVER=${MW_SITE_SERVER:-http://localhost}
