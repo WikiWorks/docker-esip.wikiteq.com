@@ -120,7 +120,7 @@ services:
       - RESTIC_STREAM_FILENAME=full.images.database.tar
     volumes:
       # read-only mount of mediawiki data directory for images access
-      - images:/mediawiki/images:ro
+      - images:/data_mediawiki/images:ro
       # restic repository mount
       - restic_data:/mnt/restic
       # logs
