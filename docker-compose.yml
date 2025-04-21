@@ -42,7 +42,6 @@ services:
       - ./extensions/GoogleDocTag:/var/www/mediawiki/w/extensions/GoogleDocTag
       - ./extensions/PageSchemas:/var/www/mediawiki/w/extensions/PageSchemas
       - ./extensions/RSS:/var/www/mediawiki/w/extensions/RSS
-      - ./extensions/SemanticInternalObjects:/var/www/mediawiki/w/extensions/SemanticInternalObjects
       - ./extensions/WikiWorks:/var/www/mediawiki/w/extensions/WikiWorks
       - ./extensions/Realnames:/var/www/mediawiki/w/extensions/Realnames
       # Settings
