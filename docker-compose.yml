@@ -4,7 +4,7 @@ services:
     command: --default-authentication-plugin=caching_sha2_password --expire_logs_days=3 --secure-file-priv=""
     cap_add:
       - SYS_NICE  # CAP_SYS_NICE, fix error mbind: Operation not permitted
-    restart: unless-stopped
+    restart: always
     environment:
       - MYSQL_ROOT_HOST=%
       - MYSQL_ROOT_PASSWORD=${MYSQL_PASSWORD:-mediawiki}
@@ -17,7 +17,7 @@ services:
     image: ghcr.io/wikiteq/taqasta:1.35.14-20250113-222
     extra_hosts:
       - "gateway.docker.internal:host-gateway"
-    restart: unless-stopped
+    restart: always
     depends_on:
       - db
       - elasticsearch
@@ -55,7 +55,7 @@ services:
 
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:6.8.22
-    restart: unless-stopped
+    restart: always
     environment:
       - discovery.type=single-node
       - bootstrap.memory_lock=true
@@ -69,7 +69,7 @@ services:
 
   varnish:
     image: pastakhov/varnish:7.0
-    restart: unless-stopped
+    restart: always
     ports:
       - "${PORT:-127.0.0.1:8081}:80"
     links:
@@ -85,7 +85,7 @@ services:
 
   redis:
     image: "redis:7.4.0-alpine3.20"
-    restart: unless-stopped
+    restart: always
     command: "redis-server --maxmemory ${REDIS_MAX_MEMORY:-96mb} --maxmemory-policy allkeys-lru"
     volumes:
       - redis_data:/data
@@ -94,7 +94,7 @@ services:
     image: ghcr.io/wikiteq/restic-backup-docker:stream
     profiles:
       - production
-    restart: unless-stopped
+    restart: always
     links:
       - db
     environment:
