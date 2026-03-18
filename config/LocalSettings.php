@@ -58,9 +58,6 @@ $wgDBpassword = "mediawiki";
 # If you're on MySQL 3.x, this next line must be FALSE:
 #$wgDBmysql4 = true;
 
-# Experimental charset support for MySQL 4.1/5.0.
-$wgDBmysql5 = true;
-
 ## Shared memory settings
 $wgMainCacheType = CACHE_NONE;
 $wgMemCachedServers = [];
@@ -429,3 +426,5 @@ $wgHiddenPrefs[] = 'skin-prefs';
 $wgHiddenPrefs[] = 'VectorSkinVersion'; // Vector 1.35
 
 $wgWikiSeoEnableAutoDescription = true;
+
+wfLoadExtension( 'CrawlerProtection' );

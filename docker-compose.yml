@@ -14,7 +14,7 @@ services:
       - db_data:/var/lib/mysql
 
   web:
-    image: ghcr.io/wikiteq/taqasta:1.35.14-20250113-222
+    image: ghcr.io/wikiteq/taqasta:1.35.14-20260304-3381fa4
     extra_hosts:
       - "gateway.docker.internal:host-gateway"
     restart: always
@@ -101,9 +101,6 @@ services:
       - MW_DB_USER=root
       - MW_DB_PASS=${MYSQL_PASSWORD:-mediawiki}
       - MW_DB_NAME=${MW_DB_NAME:-mediawiki}
-      - RESTIC_REPOSITORY=${MW_RESTIC_REPOSITORY}
-      - AWS_ACCESS_KEY_ID=${MW_RESTIC_S3_KEY}
-      - AWS_SECRET_ACCESS_KEY=${MW_RESTIC_S3_SECRET}
       - RESTIC_PASSWORD=${MW_RESTIC_PASSWORD:-rest1cpassw0rd}
       - RESTIC_TAG=${MW_RESTIC_TAG:-backup_full}
       - BACKUP_CRON=${MW_RESTIC_BACKUP_CRON:-0 1 * * *}
