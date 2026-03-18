@@ -1,0 +1,27 @@
+Options -Indexes
+
+RewriteEngine On
+
+# Support old links
+RewriteCond %{REQUEST_URI} ^\/?index.php
+RewriteCond %{QUERY_STRING} ^title=([^&]+)$
+RewriteRule (.*) /%1? [L,R=301]
+
+RewriteCond %{REQUEST_URI} ^\/?index.php
+RewriteRule ^\/?index.php\/(.*)$ /$1 [R=301,L]
+
+# Visual Editor
+RewriteRule ^/?w/rest.php/ - [L,NC]
+
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} !-f
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} !-d
+RewriteRule ^(.*)$ %{DOCUMENT_ROOT}/w/index.php [L]
+RewriteRule ^/?$ %{DOCUMENT_ROOT}/w/index.php [L]
+
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} !-f
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} !-d
+RewriteRule ^/?w/images/thumb/[0-9a-f]/[0-9a-f][0-9a-f]/([^/]+)/([0-9]+)px-.*$ %{DOCUMENT_ROOT}/w/thumb.php?f=$1&width=$2 [L,QSA,B]
+
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} !-f
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} !-d
+RewriteRule ^/?w/images/thumb/archive/[0-9a-f]/[0-9a-f][0-9a-f]/([^/]+)/([0-9]+)px-.*$ %{DOCUMENT_ROOT}/w/thumb.php?f=$1&width=$2&archived=1 [L,QSA,B]
